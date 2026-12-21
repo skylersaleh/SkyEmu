@@ -1,5 +1,5 @@
 // Define the cache version
-const CACHE_VERSION = 'e339dc73ef72f2a941c2d75b288ef90c47ecbcbf';
+const CACHE_VERSION = 'c40cef7797143a37ae57dc771cd32899e02191f9';
 
 // Define an array of URLs to cache
 const CACHE_URLS = [
