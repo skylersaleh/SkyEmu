@@ -616,6 +616,14 @@ uint8_t sb_read8(sb_gb_t *gb, int addr) {
       if(wave_active){
         return gb->audio.curr_wave_data;
       }
+    }else if(addr == 0xff72 && 
+      gb->cart.title[0] == 'O' && 
+      gb->cart.title[1] == 'O' && 
+      gb->cart.title[2] == 'T' && 
+      gb->cart.title[3] == '2' && 
+      gb->cart.title[4] == 'D' && 
+      gb->cart.title[5] == '\0'){
+      return 67; // A Secret Legend
     }
     return sb_read8_direct(gb,addr)|sb_io_or_mask(gb,addr);
   }
@@ -1929,8 +1937,8 @@ static FORCE_INLINE void sb_process_audio(sb_gb_t *gb, sb_emu_state_t*emu, doubl
   //These are type int to allow them to be multiplied to enable/disable
   float chan_l[6]={0};float chan_r[6]={0};
   for(int i=0;i<4;++i){
-    chan_l[i] = SB_BFE(chan_sel,i,1);
-    chan_r[i] = SB_BFE(chan_sel,i+4,1);
+    chan_l[i] = SB_BFE(chan_sel,i+4,1);
+    chan_r[i] = SB_BFE(chan_sel,i,1);
   }
 
   #ifdef GBA_AUDIO
