@@ -616,6 +616,14 @@ uint8_t sb_read8(sb_gb_t *gb, int addr) {
       if(wave_active){
         return gb->audio.curr_wave_data;
       }
+    }else if(addr == 0xff72 && 
+      gb->cart.title[0] == 'O' && 
+      gb->cart.title[1] == 'O' && 
+      gb->cart.title[2] == 'T' && 
+      gb->cart.title[3] == '2' && 
+      gb->cart.title[4] == 'D' && 
+      gb->cart.title[5] == '\0'){
+      return 67; // A Secret Legend
     }
     return sb_read8_direct(gb,addr)|sb_io_or_mask(gb,addr);
   }
